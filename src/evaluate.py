@@ -27,7 +27,7 @@ def calculate_apfd(ranked_test_ids: List[str], failed_test_ids: List[str]) -> fl
     apfd = 1 - (rank_sum / (n * m)) + (1 / (2 * n))
     return apfd
 
-def run_benchmark(data_file: str, repo_path: str, limit_tests: int = None, venv_path: str = None, install: bool = False):
+def run_benchmark(data_file: str, repo_path: str, limit_tests: int = None, venv_path: str = None, install: bool = False, target_commit: str = None):
     """
     STAGE 4: Đánh giá hiệu quả (Benchmark Thực Tế).
     """
@@ -92,6 +92,13 @@ def run_benchmark(data_file: str, repo_path: str, limit_tests: int = None, venv_
     total_llm_apfd = 0
     total_random_apfd = 0
     valid_commits = 0
+
+    if target_commit:
+        ranked_commits = [c for c in ranked_commits if c.get("commit_hash", "").startswith(target_commit)]
+        if not ranked_commits:
+            print(f"   [!] Không tìm thấy commit {target_commit} trong file dữ liệu.")
+            return
+        print(f"   [!] Đang chạy chế độ lọc: Chỉ xử lý commit {target_commit}")
 
     for c_idx, commit_data in enumerate(ranked_commits):
         commit_hash = commit_data.get("commit_hash", "Unknown")
@@ -232,7 +239,8 @@ if __name__ == "__main__":
     parser.add_argument("--limit-tests", type=int, help="Giới hạn số lượng test case chạy để kiểm tra nhanh (Option)")
     parser.add_argument("--venv", type=str, help="Đường dẫn tới python.exe của môi trường ảo (ví dụ: .venv/Scripts/python.exe)")
     parser.add_argument("--install", action="store_true", help="Tự động cài đặt dependencies của repo (pip install)")
+    parser.add_argument("--commit", type=str, help="Chỉ chạy Benchmark cho 1 commit cụ thể (truyền mã hash)")
     
     args = parser.parse_args()
     
-    run_benchmark(args.data_file, repo_path=args.repo, limit_tests=args.limit_tests, venv_path=args.venv, install=args.install)
+    run_benchmark(args.data_file, repo_path=args.repo, limit_tests=args.limit_tests, venv_path=args.venv, install=args.install, target_commit=args.commit)
