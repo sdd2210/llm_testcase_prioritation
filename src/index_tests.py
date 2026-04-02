@@ -4,7 +4,7 @@ import argparse
 from typing import List, Dict
 from vector_store import TestVectorDB
 
-def extract_test_functions(file_path: str) -> List[Dict[str, str]]:
+def extract_test_functions(file_path: str, repo_path: str) -> List[Dict[str, str]]:
     """
     Sử dụng AST (Abstract Syntax Tree) để quét file Python và lấy ra 
     toàn bộ các hàm bắt đầu bằng chữ `test_` (Quy ước của Pytest/Unittest).
@@ -18,6 +18,9 @@ def extract_test_functions(file_path: str) -> List[Dict[str, str]]:
         print(f"Bỏ qua (Syntax Error): {file_path}")
         return []
 
+    # Chuyển đổi sang đường dẫn tương đối (Ví dụ: tests/test_auth.py)
+    rel_file_path = os.path.relpath(file_path, repo_path).replace("\\", "/")
+    
     tests = []
     
     class TestVisitor(ast.NodeVisitor):
@@ -25,17 +28,16 @@ def extract_test_functions(file_path: str) -> List[Dict[str, str]]:
             if node.name.startswith("test_"):
                 # Lấy nội dung code của hàm dựa trên số dòng
                 lines = source_code.splitlines()
-                # ast node lineno là 1-indexed, end_lineno là 1-indexed (Python >= 3.8)
+                # ast node lineno là 1-indexed
                 func_code = "\n".join(lines[node.lineno - 1 : node.end_lineno])
                 
-                # Tạo ID duy nhất cho test case
-                # ví dụ: tests/test_auth.py::test_login
-                test_id = f"{file_path}::{node.name}"
+                # Tạo ID duy nhất tương đối (Ví dụ: tests/test_auth.py::test_login)
+                test_id = f"{rel_file_path}::{node.name}"
                 
                 tests.append({
                     "id": test_id,
                     "code": func_code,
-                    "file_path": file_path
+                    "file_path": rel_file_path
                 })
             self.generic_visit(node)
 
@@ -70,8 +72,8 @@ def run_indexing(repo_path: str, clear_db: bool = False):
         for file in files:
             if file.endswith(".py") and (file.startswith("test_") or file.endswith("_test.py")):
                 file_path = os.path.join(root, file)
-                # Parse AST
-                file_tests = extract_test_functions(file_path)
+                # Parse AST (truyền repo_path để tạo ID tương đối)
+                file_tests = extract_test_functions(file_path, repo_path)
                 if file_tests:
                     all_tests.extend(file_tests)
 

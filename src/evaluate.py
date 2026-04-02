@@ -1,9 +1,10 @@
+import random
+import csv
+from typing import List, Dict
+from git import Repo
 import argparse
 import json
 import os
-import random
-from typing import List
-from git import Repo
 
 from runner import TrueTestRunner
 from vector_store import TestVectorDB
@@ -26,7 +27,7 @@ def calculate_apfd(ranked_test_ids: List[str], failed_test_ids: List[str]) -> fl
     apfd = 1 - (rank_sum / (n * m)) + (1 / (2 * n))
     return apfd
 
-def run_benchmark(data_file: str, repo_path: str):
+def run_benchmark(data_file: str, repo_path: str, limit_tests: int = None, venv_path: str = None, install: bool = False):
     """
     STAGE 4: Đánh giá hiệu quả (Benchmark Thực Tế).
     """
@@ -49,8 +50,13 @@ def run_benchmark(data_file: str, repo_path: str):
     print(f"Dự án mục tiêu: {repo_path}")
 
     random.seed(42)  
-    runner = TrueTestRunner(repo_path=repo_path)
+    runner = TrueTestRunner(repo_path=repo_path, python_path=venv_path)
     
+    if install:
+        runner.install_dependencies()
+    
+    summary_data = []
+
     # Kết nối ChromaDB để đếm TỔNG THỂ bộ Test Case của toàn dự án (n)
     try:
         db = TestVectorDB(persist_directory="./data/chroma_db")
@@ -118,33 +124,46 @@ def run_benchmark(data_file: str, repo_path: str):
         full_random_suite = list(all_suite_ids)
         random.shuffle(full_random_suite)
 
-        # 3. Để tiết kiệm thời gian, trong PoC học thuật ta chỉ chạy Pytest trên tệp LLM đã xếp hạng
-        # Các lỗi tìm thấy sẽ đại diện cho "Ground Truth Faults" của commit này.
-        # Lưu ý: pytest chạy khá tốn thời gian.
-        print("   - Đang chạy Pytest thực tế cho các Test Case dự đoán...")
-        test_results = runner.run_tests(llm_ranked_ids)
+        # 3. Chạy TỪNG Test Case để tìm danh sách lỗi thực tế (Ground Truth)
+        # Cách này đảm bảo tính độc lập hoàn toàn của từng phép thử (m-Faults).
+        print(f"   - Đang quét Ground Truth trên {len(all_suite_ids)} test cases (Chạy từng cái)...")
         
         failed_tests = []
-        error_tests = []
-        for t_id, status in test_results.items():
-            if status == "FAILED":
-                failed_tests.append(t_id)
-            elif status == "ERROR":
-                error_tests.append(t_id)
+        total_to_check = len(all_suite_ids)
+        
+        # Nếu có tham số limit_tests (tuỳ chọn để chạy nhanh nháp)
+        tests_to_run = all_suite_ids
+        if limit_tests and limit_tests < total_to_check:
+            tests_to_run = all_suite_ids[:limit_tests]
+            print(f"     [!] Chỉ quét nháp {limit_tests} cái đầu tiên.")
 
-        print(f"   - Tổng số Tests xử lý: {len(test_results)}")
-        print(f"   - Số Tests FAILED (Phát hiện Lỗi): {len(failed_tests)}")
-        if error_tests:
-            print(f"   - Số Tests bị Trục trặc (Syntax, Dependency..): {len(error_tests)}")
+        for idx, tid in enumerate(tests_to_run):
+            # Hiển thị progress trên cùng một dòng để tránh trôi log
+            print(f"\r     Progress: [{'#' * (20 * (idx+1) // len(tests_to_run))}{'.' * (20 - (20 * (idx+1) // len(tests_to_run)))}] {idx+1}/{len(tests_to_run)}", end="", flush=True)
+            
+            res = runner.run_tests([tid])
+            if res.get(tid) == "FAILED":
+                failed_tests.append(tid)
+        
+        print(f"\n   - Tổng lỗi (Ground Truth Faults) tìm thấy: {len(failed_tests)}")
 
         if not failed_tests:
-            print("   - (Danh sách Top N ưu tiên không bắt được lỗi nào. Bỏ qua APFD hoặc coi như Tỉ lệ dò tìm quá yếu)")
+            print("   - (Commit này không chứa lỗi nào trong toàn bộ suite. Bỏ qua APFD)")
             continue
 
-        # 5. Tính toán điểm chuẩn dựa trên TOÀN BỘ TEST SUITE của dự án
+        # 4. Tính toán điểm chuẩn dựa trên danh sách lỗi thực tế
         llm_apfd = calculate_apfd(full_llm_suite, failed_tests)
         random_apfd = calculate_apfd(full_random_suite, failed_tests)
         
+        # Xác định vị trí các Faults (thứ hạng)
+        fault_ranks = []
+        for f_id in failed_tests:
+            rank = full_llm_suite.index(f_id) + 1
+            fault_ranks.append(rank)
+        fault_ranks.sort()
+
+        print(f"   ► Vị trí các lỗi tìm thấy (Ranks): {fault_ranks}")
+        print(f"   ► Tổng lỗi tìm thấy: {len(failed_tests)}")
         print(f"   ► Điểm ngẫu nhiên (Random APFD):  {random_apfd*100:.2f}%")
         print(f"   ► Điểm mô hình (LLM APFD):        {llm_apfd*100:.2f}%")
         
@@ -153,6 +172,17 @@ def run_benchmark(data_file: str, repo_path: str):
             print(f"   => Mô hình phát hiện lỗi nhanh hơn {improvement*100:.2f}% so với chạy chay!")
         else:
             print(f"   => Mô hình làm việc chưa hiệu quả (kém cạnh {abs(improvement)*100:.2f}%)")
+
+        # Lưu vào danh sách để xuất CSV
+        summary_data.append({
+            "commit": commit_hash[:7],
+            "num_tests": len(all_suite_ids),
+            "num_faults": len(failed_tests),
+            "fault_ranks": str(fault_ranks),
+            "llm_apfd": round(llm_apfd, 4),
+            "random_apfd": round(random_apfd, 4),
+            "improvement": round(improvement, 4)
+        })
 
         total_llm_apfd += llm_apfd
         total_random_apfd += random_apfd
@@ -168,6 +198,19 @@ def run_benchmark(data_file: str, repo_path: str):
             repo.git.stash("pop")
     except Exception as e:
         print(f"   [CẢNH BÁO] Phục hồi nhánh thất bại: {e}")
+
+    # Xuất báo cáo CSV
+    if summary_data:
+        csv_file = data_file.replace("ranked_", "report_").replace(".json", ".csv")
+        if "data\\" not in csv_file and "data/" not in csv_file:
+            csv_file = f"./data/" + os.path.basename(csv_file)
+            
+        keys = summary_data[0].keys()
+        with open(csv_file, 'w', newline='', encoding='utf-8') as f:
+            dict_writer = csv.DictWriter(f, fieldnames=keys)
+            dict_writer.writeheader()
+            dict_writer.writerows(summary_data)
+        print(f"\n✅ Đã xuất báo cáo chi tiết từng Priority tại: {csv_file}")
 
     if valid_commits > 0:
         avg_llm = total_llm_apfd / valid_commits
@@ -186,7 +229,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="STAGE 4: Tính toán Benchmark & APFD Score bằng cách chạy Pytest thực tế")
     parser.add_argument("data_file", help="Đường dẫn tới file JSON từ STAGE 3 (prioritize.py)")
     parser.add_argument("--repo", required=True, type=str, help="Đường dẫn đến Git repository mục tiêu để chạy test")
+    parser.add_argument("--limit-tests", type=int, help="Giới hạn số lượng test case chạy để kiểm tra nhanh (Option)")
+    parser.add_argument("--venv", type=str, help="Đường dẫn tới python.exe của môi trường ảo (ví dụ: .venv/Scripts/python.exe)")
+    parser.add_argument("--install", action="store_true", help="Tự động cài đặt dependencies của repo (pip install)")
     
     args = parser.parse_args()
     
-    run_benchmark(args.data_file, repo_path=args.repo)
+    run_benchmark(args.data_file, repo_path=args.repo, limit_tests=args.limit_tests, venv_path=args.venv, install=args.install)
