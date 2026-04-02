@@ -1,0 +1,11 @@
+gitpython
+tree-sitter
+chromadb
+openai
+python-dotenv
+langchain
+langchain-core
+langchain-openai
+langchain-google-genai
+langchain-anthropic
+

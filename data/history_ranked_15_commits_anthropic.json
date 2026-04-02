@@ -1,0 +1,1478 @@
+[
+    {
+        "commit_hash": "111d2b77790bf49943c0dfa09b365371c24aec7e",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_help.py::test_idna_with_version_attribute",
+                "code": "def test_idna_with_version_attribute():\n    \"\"\"Verify we're actually setting idna version when it should be available.\"\"\"\n    with mock.patch(\"requests.help.idna\", new=VersionedPackage(\"2.6\")):\n        assert info()[\"idna\"] == {\"version\": \"2.6\"}",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_help.py"
+                },
+                "distance": 0.3850674033164978,
+                "source_file": "src/requests/__version__.py",
+                "rank": 1,
+                "priority_score": 0.6149325966835022
+            },
+            {
+                "id": "repo\\requests\\tests\\test_help.py::test_idna_without_version_attribute",
+                "code": "def test_idna_without_version_attribute():\n    \"\"\"Older versions of IDNA don't provide a __version__ attribute, verify\n    that if we have such a package, we don't blow up.\n    \"\"\"\n    with mock.patch(\"requests.help.idna\", new=None):\n        assert info()[\"idna\"] == {\"version\": \"\"}",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_help.py"
+                },
+                "distance": 0.42258667945861816,
+                "source_file": "src/requests/__version__.py",
+                "rank": 2,
+                "priority_score": 0.5774133205413818
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_status_raising",
+                "code": "    def test_status_raising(self, httpbin):\n        r = requests.get(httpbin(\"status\", \"404\"))\n        with pytest.raises(requests.exceptions.HTTPError):\n            r.raise_for_status()\n\n        r = requests.get(httpbin(\"status\", \"500\"))\n        assert not r.ok",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4453483819961548,
+                "source_file": "src/requests/__version__.py",
+                "rank": 3,
+                "priority_score": 0.5546516180038452
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_ssl_certificate_files",
+                "code": "    def test_invalid_ssl_certificate_files(self, httpbin_secure):\n        INVALID_PATH = \"/garbage\"\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), cert=INVALID_PATH)\n        assert (\n            str(e.value)\n            == f\"Could not find the TLS certificate file, invalid path: {INVALID_PATH}\"\n        )\n\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), cert=(\".\", INVALID_PATH))\n        assert str(e.value) == (\n            f\"Could not find the TLS key file, invalid path: {INVALID_PATH}\"\n        )",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4756326675415039,
+                "source_file": "src/requests/__version__.py",
+                "rank": 4,
+                "priority_score": 0.5243673324584961
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_json_decode_compatibility",
+                "code": "    def test_json_decode_compatibility(self, httpbin):\n        r = requests.get(httpbin(\"bytes/20\"))\n        with pytest.raises(requests.exceptions.JSONDecodeError) as excinfo:\n            r.json()\n        assert isinstance(excinfo.value, RequestException)\n        assert isinstance(excinfo.value, JSONDecodeError)\n        assert r.text not in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4817267656326294,
+                "source_file": "src/requests/__version__.py",
+                "rank": 5,
+                "priority_score": 0.5182732343673706
+            }
+        ]
+    },
+    {
+        "commit_hash": "f0198e6dfc431a2293dc16e1b1e8fcddc910a7f3",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test__parse_content_type_header",
+                "code": "def test__parse_content_type_header(value, expected):\n    assert _parse_content_type_header(value) == expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.32987403869628906,
+                "source_file": "tests/test_utils.py",
+                "rank": 1,
+                "priority_score": 0.6701259613037109
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_get_encoding_from_headers",
+                "code": "def test_get_encoding_from_headers(value, expected):\n    assert get_encoding_from_headers(value) == expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.3845570683479309,
+                "source_file": "tests/test_utils.py",
+                "rank": 2,
+                "priority_score": 0.6154429316520691
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_parse_dict_header",
+                "code": "def test_parse_dict_header(value, expected):\n    assert parse_dict_header(value) == expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.38695859909057617,
+                "source_file": "tests/test_utils.py",
+                "rank": 3,
+                "priority_score": 0.6130414009094238
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_remove_is_case_insensitive",
+                "code": "    def test_header_remove_is_case_insensitive(self, httpbin):\n        # From issue #1321\n        s = requests.Session()\n        s.headers[\"foo\"] = \"bar\"\n        r = s.get(httpbin(\"get\"), headers={\"FOO\": None})\n        assert \"foo\" not in r.request.headers",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.39487749338150024,
+                "source_file": "tests/test_utils.py",
+                "rank": 4,
+                "priority_score": 0.6051225066184998
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_headers_preserve_order",
+                "code": "    def test_headers_preserve_order(self, httpbin):\n        \"\"\"Preserve order when headers provided as OrderedDict.\"\"\"\n        ses = requests.Session()\n        ses.headers = collections.OrderedDict()\n        ses.headers[\"Accept-Encoding\"] = \"identity\"\n        ses.headers[\"First\"] = \"1\"\n        ses.headers[\"Second\"] = \"2\"\n        headers = collections.OrderedDict([(\"Third\", \"3\"), (\"Fourth\", \"4\")])\n        headers[\"Fifth\"] = \"5\"\n        headers[\"Second\"] = \"222\"\n        req = requests.Request(\"GET\", httpbin(\"get\"), headers=headers)\n        prep = ses.prepare_request(req)\n        items = list(prep.headers.items())\n        assert items[0] == (\"Accept-Encoding\", \"identity\")\n        assert items[1] == (\"First\", \"1\")\n        assert items[2] == (\"Second\", \"222\")\n        assert items[3] == (\"Third\", \"3\")\n        assert items[4] == (\"Fourth\", \"4\")\n        assert items[5] == (\"Fifth\", \"5\")",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.43501490354537964,
+                "source_file": "src/requests/utils.py",
+                "rank": 7,
+                "priority_score": 0.5649850964546204
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_parse_header_links",
+                "code": "def test_parse_header_links(value, expected):\n    assert parse_header_links(value) == expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.436076819896698,
+                "source_file": "tests/test_utils.py",
+                "rank": 8,
+                "priority_score": 0.563923180103302
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_params_original_order_is_preserved_by_default",
+                "code": "    def test_params_original_order_is_preserved_by_default(self):\n        param_ordered_dict = collections.OrderedDict(\n            ((\"z\", 1), (\"a\", 1), (\"k\", 1), (\"d\", 1))\n        )\n        session = requests.Session()\n        request = requests.Request(\n            \"GET\", \"http://example.com/\", params=param_ordered_dict\n        )\n        prep = session.prepare_request(request)\n        assert prep.url == \"http://example.com/?z=1&a=1&k=1&d=1\"",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4788128137588501,
+                "source_file": "src/requests/utils.py",
+                "rank": 9,
+                "priority_score": 0.5211871862411499
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_value_not_str",
+                "code": "    def test_header_value_not_str(self, httpbin, invalid_header, key):\n        \"\"\"Ensure the header value is of type string or bytes as\n        per discussion in GH issue #3386\n        \"\"\"\n        with pytest.raises(InvalidHeader) as excinfo:\n            requests.get(httpbin(\"get\"), headers=invalid_header)\n        assert key in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.5254152417182922,
+                "source_file": "src/requests/utils.py",
+                "rank": 10,
+                "priority_score": 0.47458475828170776
+            }
+        ]
+    },
+    {
+        "commit_hash": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_no_return_chars",
+                "code": "    def test_header_no_return_chars(self, httpbin, invalid_header):\n        \"\"\"Ensure that a header containing return character sequences raise an\n        exception. Otherwise, multiple headers are created from single string.\n        \"\"\"\n        with pytest.raises(InvalidHeader):\n            requests.get(httpbin(\"get\"), headers=invalid_header)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.07592982053756714,
+                "source_file": "tests/test_requests.py",
+                "rank": 1,
+                "priority_score": 0.9240701794624329
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_no_leading_space",
+                "code": "    def test_header_no_leading_space(self, httpbin, invalid_header):\n        \"\"\"Ensure headers containing leading whitespace raise\n        InvalidHeader Error before sending.\n        \"\"\"\n        with pytest.raises(InvalidHeader):\n            requests.get(httpbin(\"get\"), headers=invalid_header)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.15544289350509644,
+                "source_file": "tests/test_requests.py",
+                "rank": 2,
+                "priority_score": 0.8445571064949036
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_value_not_str",
+                "code": "    def test_header_value_not_str(self, httpbin, invalid_header, key):\n        \"\"\"Ensure the header value is of type string or bytes as\n        per discussion in GH issue #3386\n        \"\"\"\n        with pytest.raises(InvalidHeader) as excinfo:\n            requests.get(httpbin(\"get\"), headers=invalid_header)\n        assert key in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.17646348476409912,
+                "source_file": "tests/test_requests.py",
+                "rank": 3,
+                "priority_score": 0.8235365152359009
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_cannot_send_unprepared_requests",
+                "code": "    def test_cannot_send_unprepared_requests(self, httpbin):\n        r = requests.Request(url=httpbin())\n        with pytest.raises(ValueError):\n            requests.Session().send(r)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3162062168121338,
+                "source_file": "tests/test_requests.py",
+                "rank": 4,
+                "priority_score": 0.6837937831878662
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_rewind_body_failed_tell",
+                "code": "    def test_rewind_body_failed_tell(self):\n        class BadFileObj:\n            def __init__(self, data):\n                self.data = data\n\n            def tell(self):\n                raise OSError()\n\n            def __iter__(self):\n                return\n\n        data = BadFileObj(\"the data\")\n        prep = requests.Request(\"GET\", \"http://example.com\", data=data).prepare()\n        assert prep._body_position is not None\n\n        with pytest.raises(UnrewindableBodyError) as e:\n            requests.utils.rewind_body(prep)\n\n        assert \"Unable to rewind request body\" in str(e)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.31848448514938354,
+                "source_file": "tests/test_requests.py",
+                "rank": 5,
+                "priority_score": 0.6815155148506165
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_validation",
+                "code": "    def test_header_validation(self, httpbin):\n        \"\"\"Ensure prepare_headers regex isn't flagging valid header contents.\"\"\"\n        valid_headers = {\n            \"foo\": \"bar baz qux\",\n            \"bar\": b\"fbbq\",\n            \"baz\": \"\",\n            \"qux\": \"1\",\n        }\n        r = requests.get(httpbin(\"get\"), headers=valid_headers)\n        for key in valid_headers.keys():\n            assert valid_headers[key] == r.request.headers[key]",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3702658414840698,
+                "source_file": "src/requests/_internal_utils.py",
+                "rank": 8,
+                "priority_score": 0.6297341585159302
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_with_subclass_types",
+                "code": "    def test_header_with_subclass_types(self, httpbin):\n        \"\"\"If the subclasses does not behave *exactly* like\n        the base bytes/str classes, this is not supported.\n        This test is for backwards compatibility.\n        \"\"\"\n\n        class MyString(str):\n            pass\n\n        class MyBytes(bytes):\n            pass\n\n        r_str = requests.get(httpbin(\"get\"), headers={MyString(\"x-custom\"): \"myheader\"})\n        assert r_str.request.headers[\"x-custom\"] == \"myheader\"\n\n        r_bytes = requests.get(\n            httpbin(\"get\"), headers={MyBytes(b\"x-custom\"): b\"myheader\"}\n        )\n        assert r_bytes.request.headers[\"x-custom\"] == b\"myheader\"\n\n        r_mixed = requests.get(\n            httpbin(\"get\"), headers={MyString(\"x-custom\"): MyBytes(b\"myheader\")}\n        )\n        assert r_mixed.request.headers[\"x-custom\"] == b\"myheader\"",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4228651523590088,
+                "source_file": "src/requests/_internal_utils.py",
+                "rank": 9,
+                "priority_score": 0.5771348476409912
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test__parse_content_type_header",
+                "code": "def test__parse_content_type_header(value, expected):\n    assert _parse_content_type_header(value) == expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.4237232208251953,
+                "source_file": "src/requests/_internal_utils.py",
+                "rank": 10,
+                "priority_score": 0.5762767791748047
+            }
+        ]
+    },
+    {
+        "commit_hash": "389eea58dfb2f2ee096421a812e3af29c0298951",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_zipped_paths_extracted",
+                "code": "    def test_zipped_paths_extracted(self, tmpdir):\n        zipped_py = tmpdir.join(\"test.zip\")\n        with zipfile.ZipFile(zipped_py.strpath, \"w\") as f:\n            f.write(__file__)\n\n        _, name = os.path.splitdrive(__file__)\n        zipped_path = os.path.join(zipped_py.strpath, name.lstrip(r\"\\/\"))\n        extracted_path = extract_zipped_paths(zipped_path)\n\n        try:\n            assert extracted_path != zipped_path\n            assert os.path.exists(extracted_path)\n            assert filecmp.cmp(extracted_path, __file__)\n        finally:\n            os.remove(extracted_path)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.04921090602874756,
+                "source_file": "tests/test_utils.py",
+                "rank": 1,
+                "priority_score": 0.9507890939712524
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_unzipped_paths_unchanged",
+                "code": "    def test_unzipped_paths_unchanged(self, path):\n        assert path == extract_zipped_paths(path)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.2796933054924011,
+                "source_file": "tests/test_utils.py",
+                "rank": 2,
+                "priority_score": 0.7203066945075989
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_invalid_unc_path",
+                "code": "    def test_invalid_unc_path(self):\n        path = r\"\\\\localhost\\invalid\\location\"\n        assert extract_zipped_paths(path) == path",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.32270872592926025,
+                "source_file": "tests/test_utils.py",
+                "rank": 3,
+                "priority_score": 0.6772912740707397
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_file",
+                "code": "    def test_file(self, tmpdir, mode, warnings_num, recwarn):\n        file_obj = tmpdir.join(\"test.txt\")\n        file_obj.write(\"Test\")\n        with file_obj.open(mode) as fd:\n            assert super_len(fd) == 4\n        assert len(recwarn) == warnings_num",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.4572206139564514,
+                "source_file": "tests/test_utils.py",
+                "rank": 4,
+                "priority_score": 0.5427793860435486
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_tarfile_member",
+                "code": "    def test_tarfile_member(self, tmpdir):\n        file_obj = tmpdir.join(\"test.txt\")\n        file_obj.write(\"Test\")\n\n        tar_obj = str(tmpdir.join(\"test.tar\"))\n        with tarfile.open(tar_obj, \"w\") as tar:\n            tar.add(str(file_obj), arcname=\"test.txt\")\n\n        with tarfile.open(tar_obj) as tar:\n            member = tar.extractfile(\"test.txt\")\n            assert super_len(member) == 4",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.4798767566680908,
+                "source_file": "tests/test_utils.py",
+                "rank": 5,
+                "priority_score": 0.5201232433319092
+            }
+        ]
+    },
+    {
+        "commit_hash": "bc04dfd6dad4cb02cd92f5daa81eb562d280a761",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_help.py::test_idna_with_version_attribute",
+                "code": "def test_idna_with_version_attribute():\n    \"\"\"Verify we're actually setting idna version when it should be available.\"\"\"\n    with mock.patch(\"requests.help.idna\", new=VersionedPackage(\"2.6\")):\n        assert info()[\"idna\"] == {\"version\": \"2.6\"}",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_help.py"
+                },
+                "distance": 0.38120388984680176,
+                "source_file": "src/requests/__version__.py",
+                "rank": 1,
+                "priority_score": 0.6187961101531982
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_status_raising",
+                "code": "    def test_status_raising(self, httpbin):\n        r = requests.get(httpbin(\"status\", \"404\"))\n        with pytest.raises(requests.exceptions.HTTPError):\n            r.raise_for_status()\n\n        r = requests.get(httpbin(\"status\", \"500\"))\n        assert not r.ok",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.39301228523254395,
+                "source_file": "src/requests/__version__.py",
+                "rank": 2,
+                "priority_score": 0.606987714767456
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_conflicting_post_params",
+                "code": "    def test_conflicting_post_params(self, httpbin):\n        url = httpbin(\"post\")\n        with open(\"requirements-dev.txt\") as f:\n            with pytest.raises(ValueError):\n                requests.post(url, data='[{\"some\": \"data\"}]', files={\"some\": f})",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4060051441192627,
+                "source_file": "src/requests/__version__.py",
+                "rank": 3,
+                "priority_score": 0.5939948558807373
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_preparing_bad_url",
+                "code": "    def test_preparing_bad_url(self, url):\n        r = requests.Request(\"GET\", url=url)\n        with pytest.raises(requests.exceptions.InvalidURL):\n            r.prepare()",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.40797728300094604,
+                "source_file": "src/requests/__version__.py",
+                "rank": 4,
+                "priority_score": 0.592022716999054
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_errors",
+                "code": "    def test_errors(self, url, exception):\n        with pytest.raises(exception):\n            requests.get(url, timeout=1)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.40833616256713867,
+                "source_file": "src/requests/__version__.py",
+                "rank": 5,
+                "priority_score": 0.5916638374328613
+            }
+        ]
+    },
+    {
+        "commit_hash": "66d21cb07bd6255b1280291c4fafb71803cdb3b7",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_zipped_paths_extracted",
+                "code": "    def test_zipped_paths_extracted(self, tmpdir):\n        zipped_py = tmpdir.join(\"test.zip\")\n        with zipfile.ZipFile(zipped_py.strpath, \"w\") as f:\n            f.write(__file__)\n\n        _, name = os.path.splitdrive(__file__)\n        zipped_path = os.path.join(zipped_py.strpath, name.lstrip(r\"\\/\"))\n        extracted_path = extract_zipped_paths(zipped_path)\n\n        try:\n            assert extracted_path != zipped_path\n            assert os.path.exists(extracted_path)\n            assert filecmp.cmp(extracted_path, __file__)\n        finally:\n            os.remove(extracted_path)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.167319655418396,
+                "source_file": "src/requests/utils.py",
+                "rank": 1,
+                "priority_score": 0.832680344581604
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_unzipped_paths_unchanged",
+                "code": "    def test_unzipped_paths_unchanged(self, path):\n        assert path == extract_zipped_paths(path)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.3233681321144104,
+                "source_file": "src/requests/utils.py",
+                "rank": 2,
+                "priority_score": 0.6766318678855896
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_invalid_unc_path",
+                "code": "    def test_invalid_unc_path(self):\n        path = r\"\\\\localhost\\invalid\\location\"\n        assert extract_zipped_paths(path) == path",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.37955862283706665,
+                "source_file": "src/requests/utils.py",
+                "rank": 3,
+                "priority_score": 0.6204413771629333
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_file",
+                "code": "    def test_file(self, tmpdir, mode, warnings_num, recwarn):\n        file_obj = tmpdir.join(\"test.txt\")\n        file_obj.write(\"Test\")\n        with file_obj.open(mode) as fd:\n            assert super_len(fd) == 4\n        assert len(recwarn) == warnings_num",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.46459680795669556,
+                "source_file": "src/requests/utils.py",
+                "rank": 4,
+                "priority_score": 0.5354031920433044
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_tarfile_member",
+                "code": "    def test_tarfile_member(self, tmpdir):\n        file_obj = tmpdir.join(\"test.txt\")\n        file_obj.write(\"Test\")\n\n        tar_obj = str(tmpdir.join(\"test.tar\"))\n        with tarfile.open(tar_obj, \"w\") as tar:\n            tar.add(str(file_obj), arcname=\"test.txt\")\n\n        with tarfile.open(tar_obj) as tar:\n            member = tar.extractfile(\"test.txt\")\n            assert super_len(member) == 4",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.4696473479270935,
+                "source_file": "src/requests/utils.py",
+                "rank": 5,
+                "priority_score": 0.5303526520729065
+            }
+        ]
+    },
+    {
+        "commit_hash": "e331a288f369973f5de0ec8901c94cae4fa87286",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_ca_certificate_path",
+                "code": "    def test_invalid_ca_certificate_path(self, httpbin_secure):\n        INVALID_PATH = \"/garbage\"\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), verify=INVALID_PATH)\n        assert (\n            str(e.value)\n            == f\"Could not find a suitable TLS CA certificate bundle, invalid path: {INVALID_PATH}\"\n        )",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.2545362710952759,
+                "source_file": "src/requests/adapters.py",
+                "rank": 1,
+                "priority_score": 0.7454637289047241
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_certificate_failure",
+                "code": "    def test_certificate_failure(self, httpbin_secure):\n        \"\"\"\n        When underlying SSL problems occur, an SSLError is raised.\n        \"\"\"\n        with pytest.raises(RequestsSSLError):\n            # Our local httpbin does not have a trusted CA, so this call will\n            # fail if we use our default trust bundle.\n            requests.get(httpbin_secure(\"status\", \"200\"))",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.2705719470977783,
+                "source_file": "src/requests/adapters.py",
+                "rank": 2,
+                "priority_score": 0.7294280529022217
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_env_cert_bundles",
+                "code": "    def test_env_cert_bundles(self, httpbin, env, expected):\n        s = requests.Session()\n        with mock.patch(\"os.environ\", env):\n            settings = s.merge_environment_settings(\n                url=httpbin(\"get\"), proxies={}, stream=False, verify=True, cert=None\n            )\n        assert settings[\"verify\"] == expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.2865402102470398,
+                "source_file": "src/requests/adapters.py",
+                "rank": 3,
+                "priority_score": 0.7134597897529602
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_ssl_certificate_files",
+                "code": "    def test_invalid_ssl_certificate_files(self, httpbin_secure):\n        INVALID_PATH = \"/garbage\"\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), cert=INVALID_PATH)\n        assert (\n            str(e.value)\n            == f\"Could not find the TLS certificate file, invalid path: {INVALID_PATH}\"\n        )\n\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), cert=(\".\", INVALID_PATH))\n        assert str(e.value) == (\n            f\"Could not find the TLS key file, invalid path: {INVALID_PATH}\"\n        )",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3098035454750061,
+                "source_file": "src/requests/adapters.py",
+                "rank": 4,
+                "priority_score": 0.6901964545249939
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_http_with_certificate",
+                "code": "    def test_http_with_certificate(self, httpbin):\n        r = requests.get(httpbin(), cert=\".\")\n        assert r.status_code == 200",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3470674157142639,
+                "source_file": "src/requests/adapters.py",
+                "rank": 5,
+                "priority_score": 0.6529325842857361
+            },
+            {
+                "id": "repo\\requests\\tests\\test_help.py::test_system_ssl",
+                "code": "def test_system_ssl():\n    \"\"\"Verify we're actually setting system_ssl when it should be available.\"\"\"\n    assert info()[\"system_ssl\"][\"version\"] != \"\"",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_help.py"
+                },
+                "distance": 0.4337669014930725,
+                "source_file": "src/requests/utils.py",
+                "rank": 9,
+                "priority_score": 0.5662330985069275
+            }
+        ]
+    },
+    {
+        "commit_hash": "b2a1d33f571518ca9a6148e7da787cc5827f897a",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_json_decode_compatibility",
+                "code": "    def test_json_decode_compatibility(self, httpbin):\n        r = requests.get(httpbin(\"bytes/20\"))\n        with pytest.raises(requests.exceptions.JSONDecodeError) as excinfo:\n            r.json()\n        assert isinstance(excinfo.value, RequestException)\n        assert isinstance(excinfo.value, JSONDecodeError)\n        assert r.text not in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3397115468978882,
+                "source_file": "src/requests/__init__.py",
+                "rank": 1,
+                "priority_score": 0.6602884531021118
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_response_reason_unicode_fallback",
+                "code": "    def test_response_reason_unicode_fallback(self):\n        # check raise_status falls back to ISO-8859-1\n        r = requests.Response()\n        r.url = \"some url\"\n        reason = \"Komponenttia ei löydy\"\n        r.reason = reason.encode(\"latin-1\")\n        r.status_code = 500\n        r.encoding = None\n        with pytest.raises(requests.exceptions.HTTPError) as e:\n            r.raise_for_status()\n        assert reason in e.value.args[0]",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.39162540435791016,
+                "source_file": "src/requests/__init__.py",
+                "rank": 2,
+                "priority_score": 0.6083745956420898
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_status_raising",
+                "code": "    def test_status_raising(self, httpbin):\n        r = requests.get(httpbin(\"status\", \"404\"))\n        with pytest.raises(requests.exceptions.HTTPError):\n            r.raise_for_status()\n\n        r = requests.get(httpbin(\"status\", \"500\"))\n        assert not r.ok",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4133869409561157,
+                "source_file": "src/requests/__init__.py",
+                "rank": 3,
+                "priority_score": 0.5866130590438843
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_timeout",
+                "code": "    def test_invalid_timeout(self, httpbin, timeout, error_text):\n        with pytest.raises(ValueError) as e:\n            requests.get(httpbin(\"get\"), timeout=timeout)\n        assert error_text in str(e)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4209800958633423,
+                "source_file": "src/requests/__init__.py",
+                "rank": 4,
+                "priority_score": 0.5790199041366577
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_value_not_str",
+                "code": "    def test_header_value_not_str(self, httpbin, invalid_header, key):\n        \"\"\"Ensure the header value is of type string or bytes as\n        per discussion in GH issue #3386\n        \"\"\"\n        with pytest.raises(InvalidHeader) as excinfo:\n            requests.get(httpbin(\"get\"), headers=invalid_header)\n        assert key in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4243413209915161,
+                "source_file": "src/requests/__init__.py",
+                "rank": 5,
+                "priority_score": 0.5756586790084839
+            }
+        ]
+    },
+    {
+        "commit_hash": "4bd79e397304d46dfccd76f36c07f66c0295ff82",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_json_decode_compatibility",
+                "code": "    def test_json_decode_compatibility(self, httpbin):\n        r = requests.get(httpbin(\"bytes/20\"))\n        with pytest.raises(requests.exceptions.JSONDecodeError) as excinfo:\n            r.json()\n        assert isinstance(excinfo.value, RequestException)\n        assert isinstance(excinfo.value, JSONDecodeError)\n        assert r.text not in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.40941572189331055,
+                "source_file": "src/requests/__init__.py",
+                "rank": 1,
+                "priority_score": 0.5905842781066895
+            },
+            {
+                "id": "repo\\requests\\tests\\test_help.py::test_idna_with_version_attribute",
+                "code": "def test_idna_with_version_attribute():\n    \"\"\"Verify we're actually setting idna version when it should be available.\"\"\"\n    with mock.patch(\"requests.help.idna\", new=VersionedPackage(\"2.6\")):\n        assert info()[\"idna\"] == {\"version\": \"2.6\"}",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_help.py"
+                },
+                "distance": 0.41707849502563477,
+                "source_file": "src/requests/__init__.py",
+                "rank": 2,
+                "priority_score": 0.5829215049743652
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_status_raising",
+                "code": "    def test_status_raising(self, httpbin):\n        r = requests.get(httpbin(\"status\", \"404\"))\n        with pytest.raises(requests.exceptions.HTTPError):\n            r.raise_for_status()\n\n        r = requests.get(httpbin(\"status\", \"500\"))\n        assert not r.ok",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.438331663608551,
+                "source_file": "src/requests/__init__.py",
+                "rank": 3,
+                "priority_score": 0.561668336391449
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_response_reason_unicode_fallback",
+                "code": "    def test_response_reason_unicode_fallback(self):\n        # check raise_status falls back to ISO-8859-1\n        r = requests.Response()\n        r.url = \"some url\"\n        reason = \"Komponenttia ei löydy\"\n        r.reason = reason.encode(\"latin-1\")\n        r.status_code = 500\n        r.encoding = None\n        with pytest.raises(requests.exceptions.HTTPError) as e:\n            r.raise_for_status()\n        assert reason in e.value.args[0]",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4513152837753296,
+                "source_file": "src/requests/__init__.py",
+                "rank": 4,
+                "priority_score": 0.5486847162246704
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_max_age_invalid_str",
+                "code": "    def test_max_age_invalid_str(self):\n        \"\"\"Test case where a invalid max age is passed.\"\"\"\n\n        morsel = Morsel()\n        morsel[\"max-age\"] = \"woops\"\n        with pytest.raises(TypeError):\n            morsel_to_cookie(morsel)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4597848653793335,
+                "source_file": "src/requests/__init__.py",
+                "rank": 5,
+                "priority_score": 0.5402151346206665
+            }
+        ]
+    },
+    {
+        "commit_hash": "5e7cb71cd719394f8fc56ea55da3f58bb22ae2b6",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_conflicting_post_params",
+                "code": "    def test_conflicting_post_params(self, httpbin):\n        url = httpbin(\"post\")\n        with open(\"requirements-dev.txt\") as f:\n            with pytest.raises(ValueError):\n                requests.post(url, data='[{\"some\": \"data\"}]', files={\"some\": f})",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3909904360771179,
+                "source_file": "src/requests/__version__.py",
+                "rank": 1,
+                "priority_score": 0.6090095639228821
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_cannot_send_unprepared_requests",
+                "code": "    def test_cannot_send_unprepared_requests(self, httpbin):\n        r = requests.Request(url=httpbin())\n        with pytest.raises(ValueError):\n            requests.Session().send(r)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.39260125160217285,
+                "source_file": "src/requests/__version__.py",
+                "rank": 2,
+                "priority_score": 0.6073987483978271
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_respect_proxy_env_on_send_self_prepared_request",
+                "code": "    def test_respect_proxy_env_on_send_self_prepared_request(self, httpbin):\n        with override_environ(http_proxy=INVALID_PROXY):\n            with pytest.raises(ProxyError):\n                session = requests.Session()\n                request = requests.Request(\"GET\", httpbin())\n                session.send(request.prepare())",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3974430561065674,
+                "source_file": "src/requests/__version__.py",
+                "rank": 3,
+                "priority_score": 0.6025569438934326
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_errors",
+                "code": "    def test_errors(self, url, exception):\n        with pytest.raises(exception):\n            requests.get(url, timeout=1)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.40707844495773315,
+                "source_file": "src/requests/__version__.py",
+                "rank": 4,
+                "priority_score": 0.5929215550422668
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_respect_proxy_env_on_request",
+                "code": "    def test_respect_proxy_env_on_request(self, httpbin):\n        with override_environ(http_proxy=INVALID_PROXY):\n            with pytest.raises(ProxyError):\n                session = requests.Session()\n                session.request(method=\"GET\", url=httpbin())",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.40709203481674194,
+                "source_file": "src/requests/__version__.py",
+                "rank": 5,
+                "priority_score": 0.5929079651832581
+            }
+        ]
+    },
+    {
+        "commit_hash": "5f338446f9eabd956e7e132668f330d9de4fc368",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_certificate_failure",
+                "code": "    def test_certificate_failure(self, httpbin_secure):\n        \"\"\"\n        When underlying SSL problems occur, an SSLError is raised.\n        \"\"\"\n        with pytest.raises(RequestsSSLError):\n            # Our local httpbin does not have a trusted CA, so this call will\n            # fail if we use our default trust bundle.\n            requests.get(httpbin_secure(\"status\", \"200\"))",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.41389524936676025,
+                "source_file": "src/requests/sessions.py",
+                "rank": 1,
+                "priority_score": 0.5861047506332397
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_requests_are_updated_each_time",
+                "code": "def test_requests_are_updated_each_time(httpbin):\n    session = RedirectSession([303, 307])\n    prep = requests.Request(\"POST\", httpbin(\"post\")).prepare()\n    r0 = session.send(prep)\n    assert r0.request.method == \"POST\"\n    assert session.calls[-1] == SendCall((r0.request,), {})\n    redirect_generator = session.resolve_redirects(r0, prep)\n    default_keyword_args = {\n        \"stream\": False,\n        \"verify\": True,\n        \"cert\": None,\n        \"timeout\": None,\n        \"allow_redirects\": False,\n        \"proxies\": {},\n    }\n    for response in redirect_generator:\n        assert response.request.method == \"GET\"\n        send_call = SendCall((response.request,), default_keyword_args)\n        assert session.calls[-1] == send_call",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.41734766960144043,
+                "source_file": "src/requests/sessions.py",
+                "rank": 2,
+                "priority_score": 0.5826523303985596
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_ca_certificate_path",
+                "code": "    def test_invalid_ca_certificate_path(self, httpbin_secure):\n        INVALID_PATH = \"/garbage\"\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), verify=INVALID_PATH)\n        assert (\n            str(e.value)\n            == f\"Could not find a suitable TLS CA certificate bundle, invalid path: {INVALID_PATH}\"\n        )",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.42293334007263184,
+                "source_file": "src/requests/sessions.py",
+                "rank": 3,
+                "priority_score": 0.5770666599273682
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_session_close_proxy_clear",
+                "code": "    def test_session_close_proxy_clear(self):\n        proxies = {\n            \"one\": mock.Mock(),\n            \"two\": mock.Mock(),\n        }\n        session = requests.Session()\n        with mock.patch.dict(session.adapters[\"http://\"].proxy_manager, proxies):\n            session.close()\n            proxies[\"one\"].clear.assert_called_once_with()\n            proxies[\"two\"].clear.assert_called_once_with()",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.42593085765838623,
+                "source_file": "src/requests/sessions.py",
+                "rank": 4,
+                "priority_score": 0.5740691423416138
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_env_cert_bundles",
+                "code": "    def test_env_cert_bundles(self, httpbin, env, expected):\n        s = requests.Session()\n        with mock.patch(\"os.environ\", env):\n            settings = s.merge_environment_settings(\n                url=httpbin(\"get\"), proxies={}, stream=False, verify=True, cert=None\n            )\n        assert settings[\"verify\"] == expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4301908016204834,
+                "source_file": "src/requests/sessions.py",
+                "rank": 5,
+                "priority_score": 0.5698091983795166
+            }
+        ]
+    },
+    {
+        "commit_hash": "47914226c2968802f2cdee3f6f0f6e06e4472f64",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_empty_default_credentials_ignored",
+                "code": "    def test_empty_default_credentials_ignored(self, tmp_path, monkeypatch):\n        \"\"\"Empty default credentials should not be returned.\"\"\"\n        netrc_path = tmp_path / \".netrc\"\n        monkeypatch.setenv(\"NETRC\", str(netrc_path))\n        with open(netrc_path, \"w\") as f:\n            f.write(\"machine example.com login user password pass\\ndefault\\n\")\n\n        auth = get_netrc_auth(\"http://httpbin.org/\")\n        assert auth is None",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.005289912223815918,
+                "source_file": "tests/test_utils.py",
+                "rank": 1,
+                "priority_score": 0.9947100877761841
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_works",
+                "code": "    def test_works(self, tmp_path, monkeypatch):\n        netrc_path = tmp_path / \".netrc\"\n        monkeypatch.setenv(\"NETRC\", str(netrc_path))\n        with open(netrc_path, \"w\") as f:\n            f.write(\"machine example.com login aaaa password bbbb\\n\")\n        auth = get_netrc_auth(\"http://example.com/thing\")\n        assert auth == (\"aaaa\", \"bbbb\")",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.15475672483444214,
+                "source_file": "tests/test_utils.py",
+                "rank": 2,
+                "priority_score": 0.8452432751655579
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_basicauth_with_netrc",
+                "code": "    def test_basicauth_with_netrc(self, httpbin):\n        auth = (\"user\", \"pass\")\n        wrong_auth = (\"wronguser\", \"wrongpass\")\n        url = httpbin(\"basic-auth\", \"user\", \"pass\")\n\n        old_auth = requests.sessions.get_netrc_auth\n\n        try:\n\n            def get_netrc_auth_mock(url):\n                return auth\n\n            requests.sessions.get_netrc_auth = get_netrc_auth_mock\n\n            # Should use netrc and work.\n            r = requests.get(url)\n            assert r.status_code == 200\n\n            # Given auth should override and fail.\n            r = requests.get(url, auth=wrong_auth)\n            assert r.status_code == 401\n\n            s = requests.session()\n\n            # Should use netrc and work.\n            r = s.get(url)\n            assert r.status_code == 200\n\n            # Given auth should override and fail.\n            s.auth = wrong_auth\n            r = s.get(url)\n            assert r.status_code == 401\n        finally:\n            requests.sessions.get_netrc_auth = old_auth",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.2217540740966797,
+                "source_file": "src/requests/utils.py",
+                "rank": 3,
+                "priority_score": 0.7782459259033203
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_not_vulnerable_to_bad_url_parsing",
+                "code": "    def test_not_vulnerable_to_bad_url_parsing(self, tmp_path, monkeypatch):\n        netrc_path = tmp_path / \".netrc\"\n        monkeypatch.setenv(\"NETRC\", str(netrc_path))\n        with open(netrc_path, \"w\") as f:\n            f.write(\"machine example.com login aaaa password bbbb\\n\")\n        auth = get_netrc_auth(\"http://example.com:@evil.com/&apos;\")\n        assert auth is None",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.2305561900138855,
+                "source_file": "tests/test_utils.py",
+                "rank": 4,
+                "priority_score": 0.7694438099861145
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_basicauth_with_netrc_leak",
+                "code": "    def test_basicauth_with_netrc_leak(self, httpbin):\n        url1 = httpbin(\"basic-auth\", \"user\", \"pass\")\n        url = url1[len(\"http://\") :]\n        domain = url.split(\":\")[0]\n        url = f\"http://example.com:@{url}\"\n\n        netrc_file = \"\"\n        with tempfile.NamedTemporaryFile(mode=\"w\", delete=False) as fp:\n            fp.write(\"machine example.com\\n\")\n            fp.write(\"login wronguser\\n\")\n            fp.write(\"password wrongpass\\n\")\n            fp.write(f\"machine {domain}\\n\")\n            fp.write(\"login user\\n\")\n            fp.write(\"password pass\\n\")\n            fp.close()\n            netrc_file = fp.name\n\n        old_netrc = os.environ.get(\"NETRC\", \"\")\n        os.environ[\"NETRC\"] = netrc_file\n\n        try:\n            # Should use netrc\n            # Make sure that we don't use the example.com credentails\n            # for the request\n            r = requests.get(url)\n            assert r.status_code == 200\n        finally:\n            os.environ[\"NETRC\"] = old_netrc\n            os.unlink(netrc_file)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.31835442781448364,
+                "source_file": "tests/test_utils.py",
+                "rank": 6,
+                "priority_score": 0.6816455721855164
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_BASICAUTH_TUPLE_HTTP_200_OK_GET",
+                "code": "    def test_BASICAUTH_TUPLE_HTTP_200_OK_GET(self, httpbin):\n        auth = (\"user\", \"pass\")\n        url = httpbin(\"basic-auth\", \"user\", \"pass\")\n\n        r = requests.get(url, auth=auth)\n        assert r.status_code == 200\n\n        r = requests.get(url)\n        assert r.status_code == 401\n\n        s = requests.session()\n        s.auth = auth\n        r = s.get(url)\n        assert r.status_code == 200",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3906829357147217,
+                "source_file": "src/requests/utils.py",
+                "rank": 9,
+                "priority_score": 0.6093170642852783
+            }
+        ]
+    },
+    {
+        "commit_hash": "0c2bbe73982a70623fb81bf16b2507ea0ca80b99",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_set_environ_raises_exception",
+                "code": "def test_set_environ_raises_exception():\n    \"\"\"Tests set_environ will raise exceptions in context when the\n    value parameter is None.\"\"\"\n    with pytest.raises(Exception) as exception:\n        with set_environ(\"test1\", None):\n            raise Exception(\"Expected exception\")\n\n    assert \"Expected exception\" in str(exception.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.4477614164352417,
+                "source_file": "setup.py",
+                "rank": 1,
+                "priority_score": 0.5522385835647583
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_status_raising",
+                "code": "    def test_status_raising(self, httpbin):\n        r = requests.get(httpbin(\"status\", \"404\"))\n        with pytest.raises(requests.exceptions.HTTPError):\n            r.raise_for_status()\n\n        r = requests.get(httpbin(\"status\", \"500\"))\n        assert not r.ok",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.44959747791290283,
+                "source_file": "setup.py",
+                "rank": 2,
+                "priority_score": 0.5504025220870972
+            },
+            {
+                "id": "repo\\requests\\tests\\test_testserver.py::test_server_finishes_on_error",
+                "code": "    def test_server_finishes_on_error(self):\n        \"\"\"the server thread exits even if an exception exits the context manager\"\"\"\n        server = Server.basic_response_server()\n        with pytest.raises(Exception):\n            with server:\n                raise Exception()\n\n        assert len(server.handler_results) == 0",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_testserver.py"
+                },
+                "distance": 0.45225822925567627,
+                "source_file": "setup.py",
+                "rank": 3,
+                "priority_score": 0.5477417707443237
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_errors",
+                "code": "    def test_errors(self, url, exception):\n        with pytest.raises(exception):\n            requests.get(url, timeout=1)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4581037163734436,
+                "source_file": "setup.py",
+                "rank": 4,
+                "priority_score": 0.5418962836265564
+            },
+            {
+                "id": "repo\\requests\\tests\\test_testserver.py::test_multiple_requests",
+                "code": "    def test_multiple_requests(self):\n        \"\"\"multiple requests can be served\"\"\"\n        requests_to_handle = 5\n\n        server = Server.basic_response_server(requests_to_handle=requests_to_handle)\n\n        with server as (host, port):\n            server_url = f\"http://{host}:{port}\"\n            for _ in range(requests_to_handle):\n                r = requests.get(server_url)\n                assert r.status_code == 200\n\n            # the (n+1)th request fails\n            with pytest.raises(requests.exceptions.ConnectionError):\n                r = requests.get(server_url)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_testserver.py"
+                },
+                "distance": 0.4677664637565613,
+                "source_file": "setup.py",
+                "rank": 5,
+                "priority_score": 0.5322335362434387
+            }
+        ]
+    },
+    {
+        "commit_hash": "cb2c800518423e0042789ab09f8f6e719428a444",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_errors",
+                "code": "    def test_errors(self, url, exception):\n        with pytest.raises(exception):\n            requests.get(url, timeout=1)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3957892656326294,
+                "source_file": "setup.py",
+                "rank": 1,
+                "priority_score": 0.6042107343673706
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_status_raising",
+                "code": "    def test_status_raising(self, httpbin):\n        r = requests.get(httpbin(\"status\", \"404\"))\n        with pytest.raises(requests.exceptions.HTTPError):\n            r.raise_for_status()\n\n        r = requests.get(httpbin(\"status\", \"500\"))\n        assert not r.ok",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3962242603302002,
+                "source_file": "setup.py",
+                "rank": 2,
+                "priority_score": 0.6037757396697998
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_iter_content_wraps_exceptions",
+                "code": "    def test_iter_content_wraps_exceptions(self, httpbin, exception, args, expected):\n        r = requests.Response()\n        r.raw = mock.Mock()\n        # ReadTimeoutError can't be initialized by mock\n        # so we'll manually create the instance with args\n        r.raw.stream.side_effect = exception(*args)\n\n        with pytest.raises(expected):\n            next(r.iter_content(1024))",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.39966464042663574,
+                "source_file": "setup.py",
+                "rank": 3,
+                "priority_score": 0.6003353595733643
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_timeout",
+                "code": "    def test_invalid_timeout(self, httpbin, timeout, error_text):\n        with pytest.raises(ValueError) as e:\n            requests.get(httpbin(\"get\"), timeout=timeout)\n        assert error_text in str(e)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.40047287940979004,
+                "source_file": "setup.py",
+                "rank": 4,
+                "priority_score": 0.59952712059021
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_cannot_send_unprepared_requests",
+                "code": "    def test_cannot_send_unprepared_requests(self, httpbin):\n        r = requests.Request(url=httpbin())\n        with pytest.raises(ValueError):\n            requests.Session().send(r)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.403982937335968,
+                "source_file": "setup.py",
+                "rank": 5,
+                "priority_score": 0.596017062664032
+            }
+        ]
+    },
+    {
+        "commit_hash": "f8bec2f7ca9d7c03981a12ff8866a9b3923f1699",
+        "provider": "anthropic",
+        "ranked_tests": [
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_ca_certificate_path",
+                "code": "    def test_invalid_ca_certificate_path(self, httpbin_secure):\n        INVALID_PATH = \"/garbage\"\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), verify=INVALID_PATH)\n        assert (\n            str(e.value)\n            == f\"Could not find a suitable TLS CA certificate bundle, invalid path: {INVALID_PATH}\"\n        )",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.10404378175735474,
+                "source_file": "tests/test_requests.py",
+                "rank": 1,
+                "priority_score": 0.8959562182426453
+            },
+            {
+                "id": "repo\\requests\\tests\\test_testserver.py::test_text_response",
+                "code": "    def test_text_response(self):\n        \"\"\"the text_response_server sends the given text\"\"\"\n        server = Server.text_response_server(\n            \"HTTP/1.1 200 OK\\r\\nContent-Length: 6\\r\\n\\r\\nroflol\"\n        )\n\n        with server as (host, port):\n            r = requests.get(f\"http://{host}:{port}\")\n\n            assert r.status_code == 200\n            assert r.text == \"roflol\"\n            assert r.headers[\"Content-Length\"] == \"6\"",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_testserver.py"
+                },
+                "distance": 0.10819733142852783,
+                "source_file": "tests/test_testserver.py",
+                "rank": 2,
+                "priority_score": 0.8918026685714722
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_ssl_certificate_files",
+                "code": "    def test_invalid_ssl_certificate_files(self, httpbin_secure):\n        INVALID_PATH = \"/garbage\"\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), cert=INVALID_PATH)\n        assert (\n            str(e.value)\n            == f\"Could not find the TLS certificate file, invalid path: {INVALID_PATH}\"\n        )\n\n        with pytest.raises(IOError) as e:\n            requests.get(httpbin_secure(), cert=(\".\", INVALID_PATH))\n        assert str(e.value) == (\n            f\"Could not find the TLS key file, invalid path: {INVALID_PATH}\"\n        )",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.12170696258544922,
+                "source_file": "tests/test_requests.py",
+                "rank": 3,
+                "priority_score": 0.8782930374145508
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_certificate_failure",
+                "code": "    def test_certificate_failure(self, httpbin_secure):\n        \"\"\"\n        When underlying SSL problems occur, an SSLError is raised.\n        \"\"\"\n        with pytest.raises(RequestsSSLError):\n            # Our local httpbin does not have a trusted CA, so this call will\n            # fail if we use our default trust bundle.\n            requests.get(httpbin_secure(\"status\", \"200\"))",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.186753511428833,
+                "source_file": "tests/test_requests.py",
+                "rank": 4,
+                "priority_score": 0.813246488571167
+            },
+            {
+                "id": "repo\\requests\\tests\\test_testserver.py::test_basic_response",
+                "code": "    def test_basic_response(self):\n        \"\"\"the basic response server returns an empty http response\"\"\"\n        with Server.basic_response_server() as (host, port):\n            r = requests.get(f\"http://{host}:{port}\")\n            assert r.status_code == 200\n            assert r.text == \"\"\n            assert r.headers[\"Content-Length\"] == \"0\"",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_testserver.py"
+                },
+                "distance": 0.24361848831176758,
+                "source_file": "tests/test_testserver.py",
+                "rank": 5,
+                "priority_score": 0.7563815116882324
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_errors",
+                "code": "    def test_errors(self, url, exception):\n        with pytest.raises(exception):\n            requests.get(url, timeout=1)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.24422478675842285,
+                "source_file": "src/requests/exceptions.py",
+                "rank": 6,
+                "priority_score": 0.7557752132415771
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_iter_content_wraps_exceptions",
+                "code": "    def test_iter_content_wraps_exceptions(self, httpbin, exception, args, expected):\n        r = requests.Response()\n        r.raw = mock.Mock()\n        # ReadTimeoutError can't be initialized by mock\n        # so we'll manually create the instance with args\n        r.raw.stream.side_effect = exception(*args)\n\n        with pytest.raises(expected):\n            next(r.iter_content(1024))",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.244579017162323,
+                "source_file": "src/requests/exceptions.py",
+                "rank": 7,
+                "priority_score": 0.755420982837677
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_timeout",
+                "code": "    def test_invalid_timeout(self, httpbin, timeout, error_text):\n        with pytest.raises(ValueError) as e:\n            requests.get(httpbin(\"get\"), timeout=timeout)\n        assert error_text in str(e)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.24524903297424316,
+                "source_file": "src/requests/exceptions.py",
+                "rank": 8,
+                "priority_score": 0.7547509670257568
+            },
+            {
+                "id": "repo\\requests\\tests\\test_hooks.py::test_hooks",
+                "code": "def test_hooks(hooks_list, result):\n    assert hooks.dispatch_hook(\"response\", {\"response\": hooks_list}, \"Data\") == result",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_hooks.py"
+                },
+                "distance": 0.258583664894104,
+                "source_file": "src/requests/hooks.py",
+                "rank": 9,
+                "priority_score": 0.741416335105896
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_proxy_error_on_bad_url",
+                "code": "    def test_proxy_error_on_bad_url(self, httpbin, httpbin_secure):\n        with pytest.raises(InvalidProxyURL):\n            requests.get(httpbin_secure(), proxies={\"https\": \"http:/badproxyurl:3128\"})\n\n        with pytest.raises(InvalidProxyURL):\n            requests.get(httpbin(), proxies={\"http\": \"http://:8080\"})\n\n        with pytest.raises(InvalidProxyURL):\n            requests.get(httpbin_secure(), proxies={\"https\": \"https://\"})\n\n        with pytest.raises(InvalidProxyURL):\n            requests.get(httpbin(), proxies={\"http\": \"http:///example.com:8080\"})",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.2631608247756958,
+                "source_file": "tests/test_requests.py",
+                "rank": 10,
+                "priority_score": 0.7368391752243042
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_json_decode_compatibility",
+                "code": "    def test_json_decode_compatibility(self, httpbin):\n        r = requests.get(httpbin(\"bytes/20\"))\n        with pytest.raises(requests.exceptions.JSONDecodeError) as excinfo:\n            r.json()\n        assert isinstance(excinfo.value, RequestException)\n        assert isinstance(excinfo.value, JSONDecodeError)\n        assert r.text not in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.2657172679901123,
+                "source_file": "tests/test_lowlevel.py",
+                "rank": 11,
+                "priority_score": 0.7342827320098877
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_cannot_send_unprepared_requests",
+                "code": "    def test_cannot_send_unprepared_requests(self, httpbin):\n        r = requests.Request(url=httpbin())\n        with pytest.raises(ValueError):\n            requests.Session().send(r)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.2682414650917053,
+                "source_file": "src/requests/exceptions.py",
+                "rank": 12,
+                "priority_score": 0.7317585349082947
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_proxy_error",
+                "code": "    def test_proxy_error(self):\n        # any proxy related error (address resolution, no route to host, etc) should result in a ProxyError\n        with pytest.raises(ProxyError):\n            requests.get(\n                \"http://localhost:1\", proxies={\"http\": \"non-resolvable-address\"}\n            )",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.2707386612892151,
+                "source_file": "src/requests/exceptions.py",
+                "rank": 13,
+                "priority_score": 0.7292613387107849
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_no_content_length",
+                "code": "    def test_no_content_length(self, httpbin, method):\n        req = requests.Request(method, httpbin(method.lower())).prepare()\n        assert \"Content-Length\" not in req.headers",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.28131794929504395,
+                "source_file": "tests/test_testserver.py",
+                "rank": 14,
+                "priority_score": 0.718682050704956
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_urllib3_retries",
+                "code": "def test_urllib3_retries(httpbin):\n    from urllib3.util import Retry\n\n    s = requests.Session()\n    s.mount(\"http://\", HTTPAdapter(max_retries=Retry(total=2, status_forcelist=[500])))\n\n    with pytest.raises(RetryError):\n        s.get(httpbin(\"status/500\"))",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.282631516456604,
+                "source_file": "src/requests/adapters.py",
+                "rank": 15,
+                "priority_score": 0.717368483543396
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_no_body_content_length",
+                "code": "    def test_no_body_content_length(self, httpbin, method):\n        req = requests.Request(method, httpbin(method.lower())).prepare()\n        assert req.headers[\"Content-Length\"] == \"0\"",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.28928637504577637,
+                "source_file": "tests/test_testserver.py",
+                "rank": 17,
+                "priority_score": 0.7107136249542236
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_response_iter_lines",
+                "code": "    def test_response_iter_lines(self, httpbin):\n        r = requests.get(httpbin(\"stream/4\"), stream=True)\n        assert r.status_code == 200\n\n        it = r.iter_lines()\n        next(it)\n        assert len(list(it)) == 3",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.29563093185424805,
+                "source_file": "tests/test_testserver.py",
+                "rank": 19,
+                "priority_score": 0.704369068145752
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_should_bypass_proxies_pass_only_hostname",
+                "code": "def test_should_bypass_proxies_pass_only_hostname(url, expected):\n    \"\"\"The proxy_bypass function should be called with a hostname or IP without\n    a port number or auth credentials.\n    \"\"\"\n    with mock.patch(\"requests.utils.proxy_bypass\") as proxy_bypass:\n        should_bypass_proxies(url, no_proxy=None)\n        proxy_bypass.assert_called_once_with(expected)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.3068634271621704,
+                "source_file": "src/requests/utils.py",
+                "rank": 20,
+                "priority_score": 0.6931365728378296
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_value_not_str",
+                "code": "    def test_header_value_not_str(self, httpbin, invalid_header, key):\n        \"\"\"Ensure the header value is of type string or bytes as\n        per discussion in GH issue #3386\n        \"\"\"\n        with pytest.raises(InvalidHeader) as excinfo:\n            requests.get(httpbin(\"get\"), headers=invalid_header)\n        assert key in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.30800819396972656,
+                "source_file": "src/requests/_internal_utils.py",
+                "rank": 21,
+                "priority_score": 0.6919918060302734
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_invalid_url",
+                "code": "    def test_invalid_url(self, exception, url):\n        with pytest.raises(exception):\n            requests.get(url)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3098350763320923,
+                "source_file": "tests/test_requests.py",
+                "rank": 22,
+                "priority_score": 0.6901649236679077
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_header_no_return_chars",
+                "code": "    def test_header_no_return_chars(self, httpbin, invalid_header):\n        \"\"\"Ensure that a header containing return character sequences raise an\n        exception. Otherwise, multiple headers are created from single string.\n        \"\"\"\n        with pytest.raises(InvalidHeader):\n            requests.get(httpbin(\"get\"), headers=invalid_header)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3145504593849182,
+                "source_file": "src/requests/_internal_utils.py",
+                "rank": 23,
+                "priority_score": 0.6854495406150818
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_response_reason_unicode_fallback",
+                "code": "    def test_response_reason_unicode_fallback(self):\n        # check raise_status falls back to ISO-8859-1\n        r = requests.Response()\n        r.url = \"some url\"\n        reason = \"Komponenttia ei löydy\"\n        r.reason = reason.encode(\"latin-1\")\n        r.status_code = 500\n        r.encoding = None\n        with pytest.raises(requests.exceptions.HTTPError) as e:\n            r.raise_for_status()\n        assert reason in e.value.args[0]",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3279576897621155,
+                "source_file": "src/requests/_internal_utils.py",
+                "rank": 26,
+                "priority_score": 0.6720423102378845
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_response_json_when_content_is_None",
+                "code": "    def test_response_json_when_content_is_None(self, httpbin):\n        r = requests.get(httpbin(\"/status/204\"))\n        # Make sure r.content is None\n        r.status_code = 0\n        r._content = False\n        r._content_consumed = False\n\n        assert r.content is None\n        with pytest.raises(ValueError):\n            r.json()",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.33765608072280884,
+                "source_file": "tests/test_lowlevel.py",
+                "rank": 30,
+                "priority_score": 0.6623439192771912
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_unicode_is_ascii",
+                "code": "def test_unicode_is_ascii(value, expected):\n    assert unicode_is_ascii(value) is expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.338919997215271,
+                "source_file": "src/requests/_internal_utils.py",
+                "rank": 31,
+                "priority_score": 0.661080002784729
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_POSTBIN_GET_POST_FILES_WITH_DATA",
+                "code": "    def test_POSTBIN_GET_POST_FILES_WITH_DATA(self, httpbin):\n        url = httpbin(\"post\")\n        requests.post(url).raise_for_status()\n\n        post1 = requests.post(url, data={\"some\": \"data\"})\n        assert post1.status_code == 200\n\n        with open(\"requirements-dev.txt\") as f:\n            post2 = requests.post(url, data={\"some\": \"data\"}, files={\"some\": f})\n        assert post2.status_code == 200\n\n        post4 = requests.post(url, data='[{\"some\": \"json\"}]')\n        assert post4.status_code == 200\n\n        with pytest.raises(ValueError):\n            requests.post(url, files=[\"bad file data\"])",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3396063446998596,
+                "source_file": "tests/test_lowlevel.py",
+                "rank": 32,
+                "priority_score": 0.6603936553001404
+            },
+            {
+                "id": "repo\\requests\\tests\\test_lowlevel.py::test_json_decode_compatibility_for_alt_utf_encodings",
+                "code": "def test_json_decode_compatibility_for_alt_utf_encodings():\n\n    def response_handler(sock):\n        consume_socket_content(sock, timeout=0.5)\n        sock.send(\n            b'HTTP/1.1 200 OK\\r\\n'\n            b'Content-Length: 18\\r\\n\\r\\n'\n            b'\\xff\\xfe{\\x00\"\\x00K0\"\\x00=\\x00\"\\x00\\xab0\"\\x00\\r\\n'\n        )\n\n    close_server = threading.Event()\n    server = Server(response_handler, wait_to_close_event=close_server)\n\n    with server as (host, port):\n        url = f'http://{host}:{port}/'\n        r = requests.get(url)\n    r.encoding = None\n    with pytest.raises(requests.exceptions.JSONDecodeError) as excinfo:\n        r.json()\n    assert isinstance(excinfo.value, requests.exceptions.RequestException)\n    assert isinstance(excinfo.value, JSONDecodeError)\n    assert r.text not in str(excinfo.value)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_lowlevel.py"
+                },
+                "distance": 0.3403503894805908,
+                "source_file": "tests/test_lowlevel.py",
+                "rank": 33,
+                "priority_score": 0.6596496105194092
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_bypass",
+                "code": "    def test_bypass(self, url):\n        assert get_environ_proxies(url, no_proxy=None) == {}",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.3422972559928894,
+                "source_file": "src/requests/utils.py",
+                "rank": 35,
+                "priority_score": 0.6577027440071106
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_status_raising",
+                "code": "    def test_status_raising(self, httpbin):\n        r = requests.get(httpbin(\"status\", \"404\"))\n        with pytest.raises(requests.exceptions.HTTPError):\n            r.raise_for_status()\n\n        r = requests.get(httpbin(\"status\", \"500\"))\n        assert not r.ok",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3455907106399536,
+                "source_file": "src/requests/models.py",
+                "rank": 36,
+                "priority_score": 0.6544092893600464
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_proxy_env_vars_override_default",
+                "code": "def test_proxy_env_vars_override_default(var, url, proxy):\n    session = requests.Session()\n    prep = PreparedRequest()\n    prep.prepare(method=\"GET\", url=url)\n\n    kwargs = {var: proxy}\n    scheme = urlparse(url).scheme\n    with override_environ(**kwargs):\n        proxies = session.rebuild_proxies(prep, {})\n        assert scheme in proxies\n        assert proxies[scheme] == proxy",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3470873236656189,
+                "source_file": "src/requests/utils.py",
+                "rank": 38,
+                "priority_score": 0.6529126763343811
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_should_bypass_proxies_no_proxy",
+                "code": "def test_should_bypass_proxies_no_proxy(url, expected, monkeypatch):\n    \"\"\"Tests for function should_bypass_proxies to check if proxy\n    can be bypassed or not using the 'no_proxy' argument\n    \"\"\"\n    no_proxy = \"192.168.0.0/24,127.0.0.1,localhost.localdomain,172.16.1.1\"\n    # Test 'no_proxy' argument\n    assert should_bypass_proxies(url, no_proxy=no_proxy) == expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.34886085987091064,
+                "source_file": "src/requests/utils.py",
+                "rank": 39,
+                "priority_score": 0.6511391401290894
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_POSTBIN_GET_POST_FILES",
+                "code": "    def test_POSTBIN_GET_POST_FILES(self, httpbin):\n        url = httpbin(\"post\")\n        requests.post(url).raise_for_status()\n\n        post1 = requests.post(url, data={\"some\": \"data\"})\n        assert post1.status_code == 200\n\n        with open(\"requirements-dev.txt\") as f:\n            post2 = requests.post(url, files={\"some\": f})\n        assert post2.status_code == 200\n\n        post4 = requests.post(url, data='[{\"some\": \"json\"}]')\n        assert post4.status_code == 200\n\n        with pytest.raises(ValueError):\n            requests.post(url, files=[\"bad file data\"])",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3515043258666992,
+                "source_file": "tests/test_lowlevel.py",
+                "rank": 40,
+                "priority_score": 0.6484956741333008
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_hook_receives_request_arguments",
+                "code": "    def test_hook_receives_request_arguments(self, httpbin):\n        def hook(resp, **kwargs):\n            assert resp is not None\n            assert kwargs != {}\n\n        s = requests.Session()\n        r = requests.Request(\"GET\", httpbin(), hooks={\"response\": hook})\n        prep = s.prepare_request(r)\n        s.send(prep)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.35625457763671875,
+                "source_file": "src/requests/hooks.py",
+                "rank": 41,
+                "priority_score": 0.6437454223632812
+            },
+            {
+                "id": "repo\\requests\\tests\\test_utils.py::test_should_bypass_proxies_win_registry_ProxyOverride_value",
+                "code": "def test_should_bypass_proxies_win_registry_ProxyOverride_value(monkeypatch):\n    \"\"\"Tests for function should_bypass_proxies to check if proxy\n    can be bypassed or not with Windows ProxyOverride registry value ending with a semicolon.\n    \"\"\"\n    import winreg\n\n    class RegHandle:\n        def Close(self):\n            pass\n\n    ie_settings = RegHandle()\n\n    def OpenKey(key, subkey):\n        return ie_settings\n\n    def QueryValueEx(key, value_name):\n        if key is ie_settings:\n            if value_name == \"ProxyEnable\":\n                return [1]\n            elif value_name == \"ProxyOverride\":\n                return [\n                    \"192.168.*;127.0.0.1;localhost.localdomain;172.16.1.1;<-loopback>;\"\n                ]\n\n    monkeypatch.setenv(\"NO_PROXY\", \"\")\n    monkeypatch.setenv(\"no_proxy\", \"\")\n    monkeypatch.setattr(winreg, \"OpenKey\", OpenKey)\n    monkeypatch.setattr(winreg, \"QueryValueEx\", QueryValueEx)\n    assert should_bypass_proxies(\"http://example.com/\", None) is False",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_utils.py"
+                },
+                "distance": 0.3582074046134949,
+                "source_file": "src/requests/utils.py",
+                "rank": 42,
+                "priority_score": 0.6417925953865051
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_session_hooks_are_overridden_by_request_hooks",
+                "code": "    def test_session_hooks_are_overridden_by_request_hooks(self, httpbin):\n        def hook1(*args, **kwargs):\n            pass\n\n        def hook2(*args, **kwargs):\n            pass\n\n        assert hook1 is not hook2\n        s = requests.Session()\n        s.hooks[\"response\"].append(hook2)\n        r = requests.Request(\"GET\", httpbin(), hooks={\"response\": [hook1]})\n        prep = s.prepare_request(r)\n        assert prep.hooks[\"response\"] == [hook1]",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3714543581008911,
+                "source_file": "src/requests/hooks.py",
+                "rank": 43,
+                "priority_score": 0.6285456418991089
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_https_warnings",
+                "code": "    def test_https_warnings(self, nosan_server):\n        \"\"\"warnings are emitted with requests.get\"\"\"\n        host, port, ca_bundle = nosan_server\n        if HAS_MODERN_SSL or HAS_PYOPENSSL:\n            warnings_expected = (\"SubjectAltNameWarning\",)\n        else:\n            warnings_expected = (\n                \"SNIMissingWarning\",\n                \"InsecurePlatformWarning\",\n                \"SubjectAltNameWarning\",\n            )\n\n        with pytest.warns() as warning_records:\n            warnings.simplefilter(\"always\")\n            requests.get(f\"https://localhost:{port}/\", verify=ca_bundle)\n\n        warning_records = [\n            item\n            for item in warning_records\n            if item.category.__name__ != \"ResourceWarning\"\n        ]\n\n        warnings_category = tuple(item.category.__name__ for item in warning_records)\n        assert warnings_category == warnings_expected",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3747251033782959,
+                "source_file": "src/requests/__init__.py",
+                "rank": 45,
+                "priority_score": 0.6252748966217041
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_max_age_invalid_str",
+                "code": "    def test_max_age_invalid_str(self):\n        \"\"\"Test case where a invalid max age is passed.\"\"\"\n\n        morsel = Morsel()\n        morsel[\"max-age\"] = \"woops\"\n        with pytest.raises(TypeError):\n            morsel_to_cookie(morsel)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3774137496948242,
+                "source_file": "src/requests/auth.py",
+                "rank": 47,
+                "priority_score": 0.6225862503051758
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_session_hooks_are_used_with_no_request_hooks",
+                "code": "    def test_session_hooks_are_used_with_no_request_hooks(self, httpbin):\n        def hook(*args, **kwargs):\n            pass\n\n        s = requests.Session()\n        s.hooks[\"response\"].append(hook)\n        r = requests.Request(\"GET\", httpbin())\n        prep = s.prepare_request(r)\n        assert prep.hooks[\"response\"] != []\n        assert prep.hooks[\"response\"] == [hook]",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3799876570701599,
+                "source_file": "src/requests/hooks.py",
+                "rank": 48,
+                "priority_score": 0.6200123429298401
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_basic_auth_str_is_always_native",
+                "code": "    def test_basic_auth_str_is_always_native(self, username, password, auth_str):\n        s = _basic_auth_str(username, password)\n        assert isinstance(s, builtin_str)\n        assert s == auth_str",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.3890393376350403,
+                "source_file": "src/requests/auth.py",
+                "rank": 49,
+                "priority_score": 0.6109606623649597
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_prepared_request_hook",
+                "code": "    def test_prepared_request_hook(self, httpbin):\n        def hook(resp, **kwargs):\n            resp.hook_working = True\n            return resp\n\n        req = requests.Request(\"GET\", httpbin(), hooks={\"response\": hook})\n        prep = req.prepare()\n\n        s = requests.Session()\n        s.proxies = getproxies()\n        resp = s.send(prep)\n\n        assert hasattr(resp, \"hook_working\")",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.39353418350219727,
+                "source_file": "src/requests/hooks.py",
+                "rank": 52,
+                "priority_score": 0.6064658164978027
+            },
+            {
+                "id": "repo\\requests\\tests\\test_help.py::test_idna_with_version_attribute",
+                "code": "def test_idna_with_version_attribute():\n    \"\"\"Verify we're actually setting idna version when it should be available.\"\"\"\n    with mock.patch(\"requests.help.idna\", new=VersionedPackage(\"2.6\")):\n        assert info()[\"idna\"] == {\"version\": \"2.6\"}",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_help.py"
+                },
+                "distance": 0.4021087884902954,
+                "source_file": "src/requests/help.py",
+                "rank": 54,
+                "priority_score": 0.5978912115097046
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_non_prepared_request_error",
+                "code": "    def test_non_prepared_request_error(self):\n        s = requests.Session()\n        req = requests.Request(\"POST\", \"/\")\n\n        with pytest.raises(ValueError) as e:\n            s.send(req)\n        assert str(e.value) == \"You can only send PreparedRequests.\"",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4317154288291931,
+                "source_file": "src/requests/help.py",
+                "rank": 59,
+                "priority_score": 0.5682845711708069
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_json_decode_persists_doc_attr",
+                "code": "    def test_json_decode_persists_doc_attr(self, httpbin):\n        r = requests.get(httpbin(\"bytes/20\"))\n        with pytest.raises(requests.exceptions.JSONDecodeError) as excinfo:\n            r.json()\n        assert excinfo.value.doc == r.text",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4358747601509094,
+                "source_file": "src/requests/help.py",
+                "rank": 60,
+                "priority_score": 0.5641252398490906
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_total_timeout_connect",
+                "code": "    def test_total_timeout_connect(self, timeout):\n        try:\n            requests.get(TARPIT, timeout=timeout)\n            pytest.fail(\"The connect() request should time out.\")\n        except ConnectTimeout:\n            pass",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.45139962434768677,
+                "source_file": "src/requests/sessions.py",
+                "rank": 66,
+                "priority_score": 0.5486003756523132
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_http_error",
+                "code": "    def test_http_error(self):\n        error = requests.exceptions.HTTPError()\n        assert not error.response\n        response = requests.Response()\n        error = requests.exceptions.HTTPError(response=response)\n        assert error.response == response\n        error = requests.exceptions.HTTPError(\"message\", response=response)\n        assert str(error) == \"message\"\n        assert error.response == response",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.45570749044418335,
+                "source_file": "setup.py",
+                "rank": 67,
+                "priority_score": 0.5442925095558167
+            },
+            {
+                "id": "repo\\requests\\tests\\test_help.py::test_idna_without_version_attribute",
+                "code": "def test_idna_without_version_attribute():\n    \"\"\"Older versions of IDNA don't provide a __version__ attribute, verify\n    that if we have such a package, we don't blow up.\n    \"\"\"\n    with mock.patch(\"requests.help.idna\", new=None):\n        assert info()[\"idna\"] == {\"version\": \"\"}",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_help.py"
+                },
+                "distance": 0.46106815338134766,
+                "source_file": "setup.py",
+                "rank": 69,
+                "priority_score": 0.5389318466186523
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_cookie_duplicate_names_raises_cookie_conflict_error",
+                "code": "    def test_cookie_duplicate_names_raises_cookie_conflict_error(self):\n        key = \"some_cookie\"\n        value = \"some_value\"\n        path = \"some_path\"\n\n        jar = requests.cookies.RequestsCookieJar()\n        jar.set(key, value, path=path)\n        jar.set(key, value)\n        with pytest.raises(requests.cookies.CookieConflictError):\n            jar.get(key)",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4651332497596741,
+                "source_file": "src/requests/sessions.py",
+                "rank": 71,
+                "priority_score": 0.5348667502403259
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_requests_are_updated_each_time",
+                "code": "def test_requests_are_updated_each_time(httpbin):\n    session = RedirectSession([303, 307])\n    prep = requests.Request(\"POST\", httpbin(\"post\")).prepare()\n    r0 = session.send(prep)\n    assert r0.request.method == \"POST\"\n    assert session.calls[-1] == SendCall((r0.request,), {})\n    redirect_generator = session.resolve_redirects(r0, prep)\n    default_keyword_args = {\n        \"stream\": False,\n        \"verify\": True,\n        \"cert\": None,\n        \"timeout\": None,\n        \"allow_redirects\": False,\n        \"proxies\": {},\n    }\n    for response in redirect_generator:\n        assert response.request.method == \"GET\"\n        send_call = SendCall((response.request,), default_keyword_args)\n        assert session.calls[-1] == send_call",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.47139590978622437,
+                "source_file": "src/requests/sessions.py",
+                "rank": 72,
+                "priority_score": 0.5286040902137756
+            },
+            {
+                "id": "repo\\requests\\tests\\test_requests.py::test_respect_proxy_env_on_send_self_prepared_request",
+                "code": "    def test_respect_proxy_env_on_send_self_prepared_request(self, httpbin):\n        with override_environ(http_proxy=INVALID_PROXY):\n            with pytest.raises(ProxyError):\n                session = requests.Session()\n                request = requests.Request(\"GET\", httpbin())\n                session.send(request.prepare())",
+                "metadata": {
+                    "file_path": "repo\\requests\\tests\\test_requests.py"
+                },
+                "distance": 0.4837682247161865,
+                "source_file": "src/requests/certs.py",
+                "rank": 73,
+                "priority_score": 0.5162317752838135
+            }
+        ]
+    }
+]
